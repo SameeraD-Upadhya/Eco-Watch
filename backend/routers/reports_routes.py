@@ -3,7 +3,7 @@ import csv
 import json
 import re
 from datetime import datetime, timezone, timedelta
-from typing import Optional, List
+from typing import Optional, List, Literal
 from fastapi import APIRouter, HTTPException, Query, UploadFile, File, status
 from fastapi.responses import StreamingResponse
 from bson import ObjectId
@@ -112,7 +112,7 @@ def get_reports(
     location_name: Optional[str] = None,
     severity: Optional[str] = None,
     search: Optional[str] = None,
-    sort_by: Optional[str] = Query("newest", enum=["newest", "oldest", "severity", "oldest_unresolved"]),
+    sort_by: Optional[Literal["newest", "oldest", "severity", "oldest_unresolved"]] = Query("newest"),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100)
 ):
@@ -145,7 +145,7 @@ def get_reports(
 
 @router.get("/export")
 def export_reports(
-    format: str = Query("csv", enum=["csv", "json"]),
+    format: Literal["csv", "json"] = Query("csv"),
     status_filter: Optional[str] = Query(None, alias="status"),
     category_name: Optional[str] = None,
     location_name: Optional[str] = None,
