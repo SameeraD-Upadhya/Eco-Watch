@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import re
 from config import MONGODB_URI, DATABASE_NAME
 
-client = MongoClient(MONGODB_URI, serverSelectionTimeoutMS=3000)
+client = MongoClient(MONGODB_URI, serverSelectionTimeoutMS=10000)
 _current_db_name = DATABASE_NAME
 
 def set_database_name(db_name: str):
